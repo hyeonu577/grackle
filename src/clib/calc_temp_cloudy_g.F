@@ -149,6 +149,11 @@
 
             if (imetal .eq. 1) then
                rhoH(i) = fh * (d(i,j,k) - metal(i,j,k))
+               if (rhoH(i) .le. 0._DKIND) then
+                  write(6,*) 'DIAG: rhoH<=0  i=',i,' d=',d(i,j,k),
+     &                       ' metal=',metal(i,j,k),' rhoH=',rhoH(i),
+     &                       ' ratio=',metal(i,j,k)/d(i,j,k)
+               endif
             else
                rhoH(i) = fh * d(i,j,k)
             endif

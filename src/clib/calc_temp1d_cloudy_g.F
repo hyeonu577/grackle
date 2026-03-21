@@ -151,6 +151,12 @@
          if ( itmask(i) ) then
 !              Calculate proper log(n_H)
                log_n_h(i) = log10(rhoH(i) * dom)
+               if (log_n_h(i) .ne. log_n_h(i) .or.
+     &              abs(log_n_h(i)) .gt. 1.e30_DKIND) then
+                  write(6,*) 'DIAG: bad log_n_h  i=',i,
+     &                       ' log_n_h=',log_n_h(i),
+     &                       ' rhoH=',rhoH(i)
+               endif
          endif
       enddo
 
@@ -230,8 +236,10 @@
 #ifdef _OPENMP
 !$omp critical
 #endif
-            write(6,*) 'Mean molecular weight not converged!', 
-     &           munew, muold, abs((munew/muold) - 1._DKIND)
+            write(6,*) 'DIAG: mu not converged  i=',i,
+     &           ' munew=',munew,' muold=',muold,
+     &           ' log_n_h=',log_n_h(i),' e=',e(i,j,k),
+     &           ' tgas=',tgas(i)
 #ifdef _OPENMP
 !$omp end critical
 #endif
