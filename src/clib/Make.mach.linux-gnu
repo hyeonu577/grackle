@@ -44,7 +44,7 @@ MACH_DEFINES   = -DLINUX -DH5_USE_16_API -fPIC
 
 MACH_OMPFLAGS = -fopenmp
 MACH_CPPFLAGS = -P -traditional
-MACH_CFLAGS   = 
+MACH_CFLAGS   = -std=c99
 MACH_CXXFLAGS = 
 MACH_FFLAGS   = -fno-second-underscore -ffixed-line-length-132
 MACH_F90FLAGS = -fno-second-underscore

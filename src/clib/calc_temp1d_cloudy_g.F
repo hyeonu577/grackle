@@ -236,13 +236,27 @@
 #ifdef _OPENMP
 !$omp critical
 #endif
-            write(6,*) 'DIAG: mu not converged  i=',i,
-     &           ' munew=',munew,' muold=',muold,
-     &           ' log_n_h=',log_n_h(i),' e=',e(i,j,k),
-     &           ' tgas=',tgas(i),
-     &           ' d=',d(i,j,k),' metal=',metal(i,j,k),
-     &           ' rhoH=',rhoH(i),
-     &           ' metal/d=',metal(i,j,k)/max(d(i,j,k),1.e-30)
+            write(6,*) 'Mean molecular weight not converged!',
+     &           munew, muold, abs((munew/muold) - 1._DKIND)
+            if (d(i,j,k) .ne. 0._RKIND) then
+               write(6,*) '  DIAG mu-fail: d=', d(i,j,k),
+     &              ' metal=', metal(i,j,k),
+     &              ' ratio=', metal(i,j,k)/d(i,j,k),
+     &              ' rhoH=', rhoH(i),
+     &              ' e=', e(i,j,k),
+     &              ' log_n_h=', log_n_h(i),
+     &              ' tgas=', tgas(i),
+     &              ' i,j,k=', i, j, k
+            else
+               write(6,*) '  DIAG mu-fail: d=', d(i,j,k),
+     &              ' metal=', metal(i,j,k),
+     &              ' ratio=ZERO_DENS',
+     &              ' rhoH=', rhoH(i),
+     &              ' e=', e(i,j,k),
+     &              ' log_n_h=', log_n_h(i),
+     &              ' tgas=', tgas(i),
+     &              ' i,j,k=', i, j, k
+            endif
 #ifdef _OPENMP
 !$omp end critical
 #endif
