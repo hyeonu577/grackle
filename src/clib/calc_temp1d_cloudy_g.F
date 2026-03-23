@@ -239,7 +239,10 @@
             write(6,*) 'DIAG: mu not converged  i=',i,
      &           ' munew=',munew,' muold=',muold,
      &           ' log_n_h=',log_n_h(i),' e=',e(i,j,k),
-     &           ' tgas=',tgas(i)
+     &           ' tgas=',tgas(i),
+     &           ' d=',d(i,j,k),' metal=',metal(i,j,k),
+     &           ' rhoH=',rhoH(i),
+     &           ' metal/d=',metal(i,j,k)/max(d(i,j,k),1.e-30)
 #ifdef _OPENMP
 !$omp end critical
 #endif
